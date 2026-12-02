@@ -408,6 +408,13 @@ function startOnline() {
   socket.on('connect', () => socket.emit('join', { name: $('player-name').value }));
   socket.on('joined', (data) => {
     myId = data.id;
+    if (data.player) {
+      player.x = data.player.x;
+      player.z = data.player.z;
+      health = data.player.hp || 100;
+      camera.position.set(player.x, 1.72, player.z);
+      setHud();
+    }
     $('menu').classList.add('hidden');
     $('hud').classList.remove('hidden');
     if (isTouch) $('mobile-controls').classList.remove('hidden');
