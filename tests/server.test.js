@@ -42,3 +42,54 @@ test('server rejects shots through solid cover', () => {
   const players = new Map([['a', shooter], ['b', target]]);
   assert.equal(findShotTarget(shooter, 'b', players), null);
 });
+
+
+test('Socket.IO multiplayer joins players and prevents duplicate elimination', async (t) => {
+  const { io } = require('socket.io-client');
+  const { server, players } = require('../server');
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  const address = server.address();
+  const url = 'http://127.0.0.1:' + address.port;
+  const a = io(url, { transports: ['websocket'], reconnection: false });
+  const b = io(url, { transports: ['websocket'], reconnection: false });
+  t.after(async () => {
+    a.disconnect();
+    b.disconnect();
+    for (const id of [a.id, b.id]) if (id) players.delete(id);
+    await new Promise((resolve) => server.close(resolve));
+  });
+
+  const waitFor = (socket, event) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Timed out waiting for ' + event)), 5000);
+    socket.once(event, (value) => { clearTimeout(timer); resolve(value); });
+  });
+  const joinedA = waitFor(a, 'joined');
+  const joinedB = waitFor(b, 'joined');
+  await Promise.all([waitFor(a, 'connect'), waitFor(b, 'connect')]);
+  a.emit('join', { name: 'Atacante' });
+  b.emit('join', { name: 'Alvo' });
+  const [entryA, entryB] = await Promise.all([joinedA, joinedB]);
+  assert.ok(entryA.id);
+  assert.ok(entryB.id);
+
+  const shooter = players.get(entryA.id);
+  const target = players.get(entryB.id);
+  Object.assign(shooter, { x: 0, z: 40, yaw: 0, lastShot: 0 });
+  Object.assign(target, { x: 0, z: 30, hp: 34 });
+
+  const eliminated = waitFor(a, 'playerEliminated');
+  a.emit('fire', { targetId: target.id });
+  const result = await eliminated;
+  assert.equal(result.attackerId, shooter.id);
+  assert.equal(result.targetId, target.id);
+  assert.equal(shooter.kills, 1);
+  assert.equal(target.hp, 0);
+
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  a.emit('fire', { targetId: target.id });
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  assert.equal(shooter.kills, 1);
+});

@@ -68,3 +68,19 @@ Esta é a primeira build jogável, não um FPS competitivo de produção. Ainda 
 - .github/workflows/ci.yml: verificação automática.
 
 Licença: MIT.
+
+
+## Serviço online atual
+
+- Jogo: https://mkx-fps-online.onrender.com
+- Saúde do servidor: https://mkx-fps-online.onrender.com/health
+- O serviço usa Node.js + Socket.IO no Render e pode adormecer no plano gratuito quando fica sem tráfego.
+- O servidor valida velocidade de movimento, limites e obstáculos; os disparos são verificados por direção, alcance e linha de visão.
+
+## APK Android
+
+O workflow **Build Android APK** compila o aplicativo Android em tela cheia e publica o APK em GitHub Actions e Releases. Abra a aba Actions no repositório e baixe o artefato `MKX-FPS-Android-APK` ou use a última Release Android. O app precisa de internet e do serviço online acima.
+
+## Testes
+
+Execute `npm install` e `npm test`. A suíte valida sintaxe, colisões, nomes, direção/oclusão de tiros e um fluxo multiplayer real com dois clientes Socket.IO.
