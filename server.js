@@ -131,8 +131,8 @@ function hasLineOfSight(attacker, target) {
   );
 }
 
-function findShotTarget(attacker, claimedTargetId) {
-  const target = players.get(String(claimedTargetId || ''));
+function findShotTarget(attacker, claimedTargetId, roster = players) {
+  const target = roster.get(String(claimedTargetId || ''));
   if (!target || target.id === attacker.id || target.hp <= 0) return null;
 
   const dx = target.x - attacker.x;

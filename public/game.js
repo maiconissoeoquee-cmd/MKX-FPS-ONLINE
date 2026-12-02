@@ -302,7 +302,6 @@ function fire() {
       }
     } else if (actor && mode === 'online' && socket && socket.connected) {
       socket.emit('fire', { targetId: actor.userData.id });
-      showHit();
     }
   }
   tracer(origin.add(direction.clone().multiplyScalar(0.5)), end);
@@ -433,6 +432,13 @@ function startOnline() {
   });
   socket.on('playerJoined', (entry) => { addRemote(entry); feed((entry.name || 'Jogador') + ' entrou'); });
   socket.on('playerMoved', moveRemote);
+  socket.on('stateRejected', (state) => {
+    if (!state || state.id !== myId) return;
+    player.x = state.x;
+    player.z = state.z;
+    camera.position.x = player.x;
+    camera.position.z = player.z;
+  });
   socket.on('playerLeft', (id) => { removeRemote(id); feed('UM JOGADOR SAIU'); });
   socket.on('playerHit', (event) => {
     if (event.targetId === myId) { health = event.hp; damageFlash = 0.12; setHud(); }

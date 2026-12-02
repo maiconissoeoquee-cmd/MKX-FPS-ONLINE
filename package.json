@@ -1,6 +1,6 @@
 {
   "name": "mkx-fps-online",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Mobile-first 3D FPS with practice bots and Socket.IO multiplayer",
   "main": "server.js",
@@ -8,11 +8,16 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "check": "node --check server.js && node --input-type=module --check < public/game.js",
-    "test": "npm run check"
+    "test": "npm run check && node --test"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "express": "^4.21.2",
     "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
   }
 }
