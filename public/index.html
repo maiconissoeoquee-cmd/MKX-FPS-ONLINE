@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="MKX FPS ONLINE - arena 3D em primeira pessoa">
+  <title>MKX FPS ONLINE</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="game-root">
+    <div id="game-canvas"></div>
+
+    <section id="menu" class="overlay">
+      <div class="menu-panel">
+        <div class="eyebrow">MKX COMBAT SYSTEMS</div>
+        <h1>MKX <span>FPS</span></h1>
+        <p class="subtitle">ONLINE COMBAT ARENA</p>
+        <div class="menu-rule"></div>
+        <label for="player-name">NOME DE COMBATE</label>
+        <input id="player-name" maxlength="16" value="Soldado" autocomplete="nickname">
+        <div class="mode-grid">
+          <button id="practice-btn" class="mode-card">
+            <strong>PRÁTICA</strong><span>Treine contra bots</span>
+          </button>
+          <button id="online-btn" class="mode-card online-card">
+            <strong>ONLINE</strong><span>Deathmatch em tempo real</span>
+          </button>
+        </div>
+        <p id="menu-status" class="status">Escolha um modo para entrar na arena.</p>
+        <div class="menu-footer">BUILD 0.1.0 · MOBILE + DESKTOP</div>
+      </div>
+    </section>
+
+    <section id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-brand">MKX <span>ARENA</span></div>
+        <div id="mode-label" class="mode-label">TREINO</div>
+        <button id="score-toggle" class="small-button">PLACAR</button>
+      </div>
+      <div class="crosshair"><i></i><b></b></div>
+      <div class="hud-bottom">
+        <div class="stat-block"><small>VIDA</small><strong id="health">100</strong></div>
+        <div class="stat-block"><small>ELIMS</small><strong id="kills">0</strong></div>
+        <div class="ammo-block"><strong id="ammo">30</strong><span>/ 120</span><small>RIFLE</small></div>
+      </div>
+      <div id="feed" class="feed"></div>
+      <div id="scoreboard" class="scoreboard hidden">
+        <h2>PLACAR DA ARENA</h2><div id="score-list"></div>
+      </div>
+      <div id="hit-marker" class="hit-marker hidden">×</div>
+    </section>
+
+    <section id="mobile-controls" class="hidden">
+      <div id="joystick" class="joystick"><div id="stick-knob" class="stick-knob"></div></div>
+      <div id="look-zone" class="look-zone"></div>
+      <button id="fire-btn" class="touch-button fire-button">FIRE</button>
+      <button id="reload-btn" class="touch-button reload-button">RECARREGAR</button>
+      <button id="jump-btn" class="touch-button jump-button">PULO</button>
+    </section>
+    <div id="pause-hint" class="hidden">TOQUE PARA VOLTAR</div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
